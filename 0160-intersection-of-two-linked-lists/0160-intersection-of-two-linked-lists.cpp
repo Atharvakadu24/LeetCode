@@ -9,20 +9,37 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        ListNode* tempA = headA;
+        // ListNode* tempA = headA;
 
-        while (tempA != NULL) {
+        // while (tempA != NULL) {
 
-            ListNode* tempB = headB;
-            
-            while (tempB != NULL) {
-                if (tempA == tempB) {
-                    return tempA;
-                }
-                tempB = tempB->next;
-            }
-            tempA = tempA->next;
+        //     ListNode* tempB = headB;
+
+        //     while (tempB != NULL) {
+        //         if (tempA == tempB) {
+        //             return tempA;
+        //         }
+        //         tempB = tempB->next;
+        //     }
+        //     tempA = tempA->next;
+        // }
+        // return NULL;
+
+
+        ListNode* a = headA;
+        ListNode* b = headB;
+
+        while (a != b) {
+            if (a == NULL)
+                a = headB;
+            else
+                a = a->next;
+
+            if (b == NULL)
+                b = headA;
+            else
+                b = b->next;
         }
-        return NULL;
+        return a;
     }
 };
